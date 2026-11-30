@@ -57,6 +57,14 @@ detekt {
 
 dependencies {
     implementation(libs.gson)
+
+    // The Kotlin Gradle plugin resolves Bouncy Castle 1.80.x for its publishing validation tasks,
+    // which is affected by GHSA-9pwp-9qqc-pr26 and GHSA-qp49-qgx5-5m26 (fixed in 1.85).
+    constraints {
+        listOf("bcprov", "bcpkix", "bcpg", "bcutil").forEach {
+            "kotlinBouncyCastleConfiguration"("org.bouncycastle:$it-jdk18on:1.85")
+        }
+    }
 }
 
 gradlePlugin {
