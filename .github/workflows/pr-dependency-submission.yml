@@ -2,6 +2,11 @@ name: Generate and save dependency graph
 
 on:
   pull_request:
+  # Also submit a graph for main, so pull requests have a base snapshot to compare against.
+  # Without it, dependency-review treats every dependency as newly added.
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
